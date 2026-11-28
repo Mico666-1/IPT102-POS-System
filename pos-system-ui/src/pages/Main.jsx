@@ -1,0 +1,40 @@
+import {useNavigate} from 'react-router-dom'
+import {useState} from 'react'
+
+const url = import.meta.env.VITE_API
+
+export default function Main(){
+    const navigate = useNavigate()
+    const [username, setUsername] = useState('')
+    const [password, setPassword] = useState('')
+    async function login(event){
+        event.preventDefault()
+        try{
+            const response = await fetch(`${url}/login`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    username: username.trim(),
+                    password: password.trim()
+                })
+            })
+            console.log(await response.json())
+        }catch(err){
+            alert('Request send failed.')
+        }
+    }
+    return(
+        <>
+            <h1>Point of Sale System</h1>
+            <form onSubmit={login} style={{display: 'flex', flexDirection: 'column', gap: '8px', paddingLeft: '20%', paddingRight: '20%'}}>
+                <div style={{display: 'flex', flexDirection: 'column', textAlign: 'left'}}><label>Username</label><input id='username' name='username' value={username} onChange={(event) => setUsername(event.target.value)} /></div>
+                <div style={{display: 'flex', flexDirection: 'column', textAlign: 'left'}}><label>Password</label><input id='password' type='password' name='password' value={password} onChange={(event) => setPassword(event.target.value)} /></div>
+                <div style={{display: 'flex', justifyContent: 'center', marginTop: '24px', gap: '4px'}}>
+                    <button>Log In</button>
+                    <button type="button">Register</button>
+                    <button type="button" onClick={() => navigate('/about')}>About</button>
+                </div>
+            </form>
+        </>
+    )
+}
