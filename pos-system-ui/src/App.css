@@ -1,0 +1,14 @@
+button
+{
+    border: 1px solid black;
+    border-radius: 4px;
+}
+button:hover
+{
+    background-color: gray;
+    color: white;
+}
+button:active
+{
+    background-color: black;
+}
