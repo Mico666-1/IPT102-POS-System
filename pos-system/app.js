@@ -6,6 +6,9 @@ const User = require('./models/User')
 const app = express()
 app.use(cors())
 app.use(express.json())
+app.get('/health', (req, res) => {
+    console.log('Pass')
+})
 app.post('/register', async (req, res) =>{
     try{
         const {username, password} = req.body

@@ -1,11 +1,11 @@
 import {useNavigate} from 'react-router-dom'
 import {useState} from 'react'
 
-export default function Main(){
+export default function Login(){
+    const url = import.meta.env.VITE_API
     const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
-    const url = import.meta.env.VITE_API
     async function register(){
         try{
             const response = await fetch(`${url}/register`, {
