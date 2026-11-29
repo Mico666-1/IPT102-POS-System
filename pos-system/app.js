@@ -2,12 +2,10 @@ require('./db')
 const bcrypt = require('bcrypt')
 const cors = require('cors')
 const express = require('express')
-const session = require('express-session')
 const User = require('./models/User')
 const app = express()
 app.use(cors())
 app.use(express.json())
-app.use(session({secret: process.env.SECRET, resave: false, saveUninitialized: false}))
 app.post('/register', async (req, res) =>{
     try{
         const {username, password} = req.body

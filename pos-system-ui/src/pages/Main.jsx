@@ -17,9 +17,7 @@ export default function Main(){
                 })
             })
             const status = await response.json()
-            if(!status.success){
-                alert(status.message)
-            }
+            if(!status.success){alert(status.message)}
         }catch(err){
             alert('Request send failed.')
         }
@@ -36,9 +34,7 @@ export default function Main(){
                 })
             })
             const status = await response.json()
-            if(!status.success){
-                alert(status.message)
-            }
+            if(!status.success){alert(status.message)}
         }catch(err){
             alert('Request send failed.')
         }
