@@ -12,11 +12,14 @@ export default function Main(){
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
-                    username: username.trim(),
-                    password: password.trim()
+                    username: username,
+                    password: password
                 })
             })
-            console.log(await response.json())
+            const status = await response.json()
+            if(!status.success){
+                alert(status.message)
+            }
         }catch(err){
             alert('Request send failed.')
         }
@@ -28,11 +31,14 @@ export default function Main(){
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
-                    username: username.trim(),
-                    password: password.trim()
+                    username: username,
+                    password: password
                 })
             })
-            console.log(await response.json())
+            const status = await response.json()
+            if(!status.success){
+                alert(status.message)
+            }
         }catch(err){
             alert('Request send failed.')
         }
