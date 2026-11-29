@@ -1,51 +1,47 @@
 import {useNavigate} from 'react-router-dom'
 import {useState} from 'react'
 
-export default function Login(){
+export default function Login()
+{
     const url = import.meta.env.VITE_API
     const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
-    async function register(){
-        try{
-            const response = await fetch(`${url}/register`, {
+    async function register()
+    {
+        try
+        {
+            const response = await fetch(`${url}/register`,
+            {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({
-                    username: username,
-                    password: password
-                })
+                body: JSON.stringify({username: username, password: password})
             })
             const status = await response.json()
-            if(status.success){
-                console.log(status)
-            }else{
-                alert(status.message)
-            }
-            if(!status.success){alert(status.message)}
-        }catch(err){
-            alert('Request send failed.')
+            if(status.success){navigate('/main', {state: status.id})}else{alert(status.message)}
+        }
+        catch(err)
+        {
+            alert('Request send failed')
         }
     }
-    async function login(event){
+    async function login(event)
+    {
         event.preventDefault()
-        try{
-            const response = await fetch(`${url}/login`, {
+        try
+        {
+            const response = await fetch(`${url}/login`,
+            {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({
-                    username: username,
-                    password: password
-                })
+                body: JSON.stringify({username: username, password: password})
             })
             const status = await response.json()
-            if(status.success){
-                navigate('/main', {state: status.id})
-            }else{
-                alert(status.message)
-            }
-        }catch(err){
-            alert('Request send failed.')
+            if(status.success){navigate('/main', {state: status.id})}else{alert(status.message)}
+        }
+        catch(err)
+        {
+            alert('Request send failed')
         }
     }
     return(

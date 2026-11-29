@@ -1,9 +1,8 @@
 import {useLocation} from 'react-router-dom'
-import {useState} from 'react'
 
-export default function Main(){
-    const {state: _id} = useLocation()
-    const [id, setId] = useState(_id)
+export default function Main()
+{
+    const {state: id} = useLocation()
     return(
         <>
             <h1>Point of Sale System</h1>
