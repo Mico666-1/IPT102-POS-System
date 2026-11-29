@@ -1,9 +1,13 @@
 const mongoose = require('mongoose')
-async function connect(){
-    try{
+async function connect()
+{
+    try
+    {
         await mongoose.connect(process.env.URI)
         console.log('Database connected')
-    }catch{
+    }
+    catch
+    {
         console.log('Database connection failed')
     }
 }
