@@ -34,7 +34,11 @@ export default function Login(){
                 })
             })
             const status = await response.json()
-            if(!status.success){alert(status.message)}
+            if(status.success){
+                alert('Pass')
+            }else{
+                alert(status.message)
+            }
         }catch(err){
             alert('Request send failed.')
         }
