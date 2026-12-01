@@ -35,6 +35,8 @@ app.post('/register', async function(req, res)
         if(!user)
         {
             await new User({username: username, password: await bcrypt.hash(password, 10)}).save()
+            const newUser = await User.findOne({username, username})
+            req.session._id = String(newUser._id)
             res.status(201).send()
         }
         else
