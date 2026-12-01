@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulalo Counter POS &amp; Inventory</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Bulalo Counter POS</h1>
+      <p>Order Checkout &amp; Inventory Tracker</p>
+    </div>
+
+    <nav id="mainNav" class="tabs hidden" aria-label="Primary Views">
+      <button type="button" class="tab-btn active" data-view="pos">POS Counter</button>
+      <button type="button" class="tab-btn" data-view="inventory">Inventory</button>
+      <button type="button" class="tab-btn" data-view="orders">Orders Log</button>
+    </nav>
+
+    <div id="sessionBar" class="session-bar hidden">
+      <div class="summary-strip" id="todaySummary">
+        <span>Today: <strong>0</strong> orders</span>
+        <span>Sales: <strong>₱0.00</strong></span>
+        <span>Sold: <strong>0</strong> pcs</span>
+      </div>
+      <div class="user-chip">
+        <span id="currentUserLabel">cashier</span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="bannerMessage" class="banner hidden" role="status"></div>
+
+  <main class="container">
+    <!-- LOGIN VIEW -->
+    <section id="view-login" class="auth-wrap">
+      <form id="loginForm" class="card auth-card">
+        <h2>Counter Sign-In</h2>
+        <p class="auth-subtitle">Enter your staff credentials to access POS and inventory.</p>
+
+        <div class="field">
+          <label for="loginUsernameInput">Username</label>
+          <input
+            type="text"
+            id="loginUsernameInput"
+            autocomplete="username"
+            required
+            placeholder="cashier"
+          />
+        </div>
+
+        <div class="field">
+          <label for="loginPasswordInput">Password</label>
+          <input
+            type="password"
+            id="loginPasswordInput"
+            autocomplete="current-password"
+            required
+            placeholder="Enter password"
+          />
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">
+          Sign In
+        </button>
+
+        <div class="auth-footer">
+          <button type="button" id="openAboutBtn" class="btn btn-ghost btn-block">
+            About This System
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ABOUT VIEW (ACCESSIBLE FROM SIGN IN) -->
+    <section id="view-about" class="auth-wrap hidden">
+      <div class="card about-card">
+        <h2>About</h2>
+        <p class="about-copy">
+          This is an final project for Integrative Programming II by Michael Angelo M. De Vergara
+          and Franz Buenaobra of Bachelor of Science in Information Technology.
+        </p>
+        <p class="about-org">2026 Infotech Development System Colleges, Inc.</p>
+
+        <button type="button" id="backToLoginBtn" class="btn btn-primary btn-block">
+          Back to Sign In
+        </button>
+      </div>
+    </section>
+
+    <!-- POS VIEW -->
+    <section id="view-pos" class="view">
+      <div class="pos-layout">
+        <div class="menu-panel">
+          <div class="toolbar">
+            <input
+              type="search"
+              id="posSearchInput"
+              placeholder="Search items..."
+              autocomplete="off"
+            />
+            <select id="posCategorySelect">
+              <option value="ALL">All Categories</option>
+              <option value="Bulalo & Mains">Bulalo &amp; Mains</option>
+              <option value="Sizzling & Sides">Sizzling &amp; Sides</option>
+              <option value="Rice & Drinks">Rice &amp; Drinks</option>
+            </select>
+          </div>
+
+          <div id="posMenuGrid" class="menu-grid"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="panel-header">
+            <h2>Current Order</h2>
+            <button type="button" id="clearCartBtn" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+
+          <div id="cartItemsList" class="cart-list">
+            <p class="empty-text">No items added yet.</p>
+          </div>
+
+          <div class="cart-footer">
+            <div class="field">
+              <label for="customerNoteInput">Order Note (Optional)</label>
+              <input
+                type="text"
+                id="customerNoteInput"
+                placeholder="e.g., Table 2, extra broth"
+                maxlength="160"
+              />
+            </div>
+
+            <div class="total-row">
+              <span>Total Due</span>
+              <strong id="cartTotalDisplay">₱0.00</strong>
+            </div>
+
+            <div class="field">
+              <label for="cashTenderedInput">Cash Tendered (₱)</label>
+              <input
+                type="number"
+                id="cashTenderedInput"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </div>
+
+            <div class="quick-cash-row">
+              <button type="button" class="btn btn-soft btn-sm quick-cash" data-add="100">+₱100</button>
+              <button type="button" class="btn btn-soft btn-sm quick-cash" data-add="200">+₱200</button>
+              <button type="button" class="btn btn-soft btn-sm quick-cash" data-add="500">+₱500</button>
+              <button type="button" class="btn btn-soft btn-sm" id="exactCashBtn">Exact</button>
+            </div>
+
+            <div class="change-row">
+              <span>Change</span>
+              <strong id="changeDisplay">₱0.00</strong>
+            </div>
+
+            <button type="button" id="checkoutBtn" class="btn btn-primary btn-block">
+              Complete Order
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INVENTORY VIEW -->
+    <section id="view-inventory" class="view">
+      <div class="inventory-layout">
+        <form id="addItemForm" class="card form-card">
+          <h2>Add Menu / Stock Item</h2>
+
+          <div class="field">
+            <label for="itemNameInput">Item Name</label>
+            <input type="text" id="itemNameInput" required placeholder="e.g., Family Bulalo Pot" />
+          </div>
+
+          <div class="field">
+            <label for="itemCategoryInput">Category</label>
+            <select id="itemCategoryInput">
+              <option value="Bulalo & Mains">Bulalo &amp; Mains</option>
+              <option value="Sizzling & Sides">Sizzling &amp; Sides</option>
+              <option value="Rice & Drinks">Rice &amp; Drinks</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="itemPriceInput">Price (₱)</label>
+              <input
+                type="number"
+                id="itemPriceInput"
+                min="0"
+                step="0.01"
+                required
+                placeholder="0.00"
+              />
+            </div>
+
+            <div class="field">
+              <label for="itemStockInput">Initial Stock</label>
+              <input type="number" id="itemStockInput" min="0" step="1" required value="10" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="itemThresholdInput">Low-Stock Warning At</label>
+            <input type="number" id="itemThresholdInput" min="0" step="1" required value="5" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Save Item</button>
+        </form>
+
+        <div class="card table-card">
+          <div class="panel-header">
+            <h2>Menu &amp; Stock Levels</h2>
+            <button type="button" id="refreshInventoryBtn" class="btn btn-ghost btn-sm">Refresh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Quick Restock</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS VIEW -->
+    <section id="view-orders" class="view">
+      <div class="card">
+        <div class="panel-header">
+          <h2>Recent Orders</h2>
+          <button type="button" id="refreshOrdersBtn" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Time</th>
+                <th>Items</th>
+                <th>Note</th>
+                <th>Total</th>
+                <th>Cash / Change</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
